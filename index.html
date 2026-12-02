@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aventura Misteriosa</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .passo {
+            display: none;
+            background: white;
+            color: #222;
+            padding: 35px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: 40px auto;
+        }
+
+        .ativo {
+            display: block;
+        }
+
+        h1 {
+            font-size: 38px;
+            color: #ffd700;
+        }
+
+        button {
+            padding: 14px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            background: #007bff;
+            color: white;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .btn-voltar {
+            background: #dc3545;
+        }
+
+        .btn-iniciar {
+            background: #28a745;
+            font-size: 20px;
+        }
+
+        .btn-iniciar:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TELA DE CAPA -->
+    <div id="capa" class="passo ativo">
+        <h1>🏰 AVENTURA MISTERIOSA</h1>
+
+        <h2>Uma jornada cheia de desafios!</h2>
+
+        <p>
+            Prepare-se para explorar uma floresta,
+            descobrir segredos e encontrar tesouros escondidos.
+        </p>
+
+        <button class="btn-iniciar" data-proximo="passo1">
+            ▶ INICIAR AVENTURA
+        </button>
+    </div>
+
+    <!-- PASSO 1 -->
+    <div id="passo1" class="passo">
+        <h2>🌳 Você está em uma floresta!</h2>
+        <p>À sua frente existe um caminho misterioso.</p>
+
+        <button data-proximo="passo2">Avançar</button>
+    </div>
+
+    <!-- PASSO 2 -->
+    <div id="passo2" class="passo">
+        <h2>🏚️ Você encontrou uma casa abandonada!</h2>
+        <p>Você deseja entrar na casa?</p>
+
+        <button data-proximo="passo3">Sim, entrar!</button>
+
+        <button class="btn-voltar" data-voltar="passo1">
+            Voltar
+        </button>
+    </div>
+
+    <!-- PASSO 3 -->
+    <div id="passo3" class="passo">
+        <h2>🔑 Você encontrou uma chave!</h2>
+        <p>Parabéns! Você descobriu um segredo escondido.</p>
+
+        <button class="btn-voltar" data-voltar="passo2">
+            Voltar
+        </button>
+    </div>
+
+    <script>
+        // Seleciona todas as telas
+        const passos = document.querySelectorAll('.passo');
+
+        // Função para trocar de tela
+        function mostrarPasso(id) {
+            passos.forEach(passo => {
+                passo.classList.remove('ativo');
+            });
+
+            document.getElementById(id).classList.add('ativo');
+        }
+
+        // Botões para avançar
+        document.querySelectorAll('[data-proximo]').forEach(botao => {
+            botao.addEventListener('click', function() {
+                const proximo = this.getAttribute('data-proximo');
+                mostrarPasso(proximo);
+            });
+        });
+
+        // Botões para voltar
+        document.querySelectorAll('[data-voltar]').forEach(botao => {
+            botao.addEventListener('click', function() {
+                const anterior = this.getAttribute('data-voltar');
+                mostrarPasso(anterior);
+            });
+        });
+    </script>
+
+</body>
+</html>
